@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ChemQ | اختبارات الهندسة الكيمياوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--tx:#1d1d1f;--tx2:#6e6e73;--ln:rgba(0,0,0,.12);--blue:#0071e3;--grn:#1f9d55;--grnbg:#e8f6ee;--red:#d93025;--redbg:#fdecea;--glass:rgba(251,251,253,.82);--sh:0 2px 14px rgba(0,0,0,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--tx2:#98989d;--ln:rgba(255,255,255,.16);--blue:#2997ff;--grn:#30d158;--grnbg:rgba(48,209,88,.15);--red:#ff453a;--redbg:rgba(255,69,58,.15);--glass:rgba(22,22,23,.82);--sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Arabic","Inter","IBM Plex Sans Arabic","Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}small{display:block;color:var(--tx2);font-family:Inter,sans-serif}
+.nav{position:sticky;top:0;z-index:9;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--ln)}
+.nv{max-width:980px;margin:auto;height:52px;display:flex;align-items:center;padding:0 20px}
+.br{font:700 20px Inter,sans-serif;letter-spacing:-.4px;color:var(--tx);text-decoration:none}
+#back{margin-inline-start:auto;border:0;background:none;color:var(--blue);font-size:17px;font-weight:600;cursor:pointer}
+#app{max-width:980px;margin:auto;padding:28px 20px 90px}
+.hero{text-align:center;padding:52px 0 40px}.hero h1{margin:0;font-size:clamp(36px,7vw,60px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.hero p{margin:10px 0 0;font:600 clamp(18px,3vw,26px) Inter,sans-serif;color:var(--tx2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:block;position:relative;min-height:160px;background:var(--card);border-radius:26px;padding:24px;color:inherit;text-decoration:none;box-shadow:var(--sh);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.card:hover{transform:scale(1.03);box-shadow:0 14px 34px rgba(0,0,0,.13)}.card h3{margin:16px 0 2px;font-size:20px;font-weight:700}.card p{margin:8px 0 0;color:var(--tx2);font-size:14px}
+.ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:27px;font-style:normal;background:linear-gradient(135deg,hsl(var(--h) 90% 66%),hsl(var(--h) 80% 48%))}
+.bd{position:absolute;top:22px;inset-inline-end:22px;font:600 13px Inter,sans-serif;font-style:normal;background:var(--grnbg);color:var(--grn);padding:3px 11px;border-radius:99px}
+.sh{display:flex;gap:16px;align-items:center;margin-bottom:22px}.sh h2{margin:0;font-size:32px;font-weight:700}
+.seg{display:inline-flex;background:rgba(120,120,128,.16);border-radius:11px;padding:2px;margin-bottom:22px}
+.seg a{padding:7px 22px;border-radius:9px;font-weight:600;font-size:14px;color:var(--tx);text-decoration:none;cursor:pointer}.seg .on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.btn{display:inline-block;border:0;border-radius:99px;padding:12px 28px;background:var(--blue);color:#fff;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .2s}
+.btn:hover{opacity:.88}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:default}.btn.g{background:rgba(120,120,128,.16);color:var(--blue)}.btn.s{padding:8px 18px;font-size:14px}
+.load,.empty{text-align:center;color:var(--tx2);padding:70px 0;line-height:2}
+.big{text-align:center;padding:10px 0 28px}.big .num{font:700 76px Inter,sans-serif;letter-spacing:-2px}.big .num small{display:inline;font-size:26px;letter-spacing:0}.big p{margin:0;color:var(--tx2)}
+.row{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:14px 20px;margin-bottom:10px;box-shadow:var(--sh)}.row>div:first-child{flex:1}.pts{font:700 21px Inter,sans-serif;color:var(--blue)}
+.setup{max-width:480px;margin:40px auto;background:var(--card);border-radius:30px;padding:34px;text-align:center;box-shadow:var(--sh)}.setup h2{margin:0;font-size:28px}.setup p{color:var(--tx2)}
+.setup input{width:84px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:17px;text-align:center}
+.prog{height:4px;background:var(--ln);border-radius:9px;overflow:hidden}.prog b{display:block;height:100%;background:var(--blue);transition:width .35s}
+.qm{display:flex;justify-content:space-between;align-items:center;margin:12px 0 14px;color:var(--tx2);font-weight:600;font-size:14px}
+.clk{font:700 22px Inter,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;padding:4px 18px;border-radius:99px;background:var(--card);box-shadow:var(--sh)}
+.qc{background:var(--card);border-radius:30px;padding:30px;box-shadow:var(--sh)}
+.qe{font:600 clamp(18px,2.6vw,22px)/1.55 Inter,sans-serif;text-align:left}.qa{margin-top:12px;color:var(--tx2);font-size:17px;font-weight:500}
+.opts{display:grid;gap:10px;margin-top:24px}
+.opt{display:flex;gap:13px;align-items:center;width:100%;text-align:left;padding:14px 16px;border-radius:18px;border:1.5px solid var(--ln);background:transparent;color:var(--tx);font:500 16px Inter,sans-serif;cursor:pointer;transition:.2s}
+.opt:not(:disabled):hover{border-color:var(--blue);background:rgba(0,113,227,.07)}.opt:disabled{cursor:default}
+.opt span{flex:none;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:rgba(120,120,128,.16);font-weight:700;font-size:13px}
+.opt.ok{background:var(--grnbg);border-color:var(--grn)}.opt.ok span{background:var(--grn);color:#fff}
+.opt.no{background:var(--redbg);border-color:var(--red)}.opt.no span{background:var(--red);color:#fff}
+.ex{margin-top:18px;padding:16px 20px;border-radius:18px;background:var(--grnbg);border-inline-start:4px solid var(--grn);font-size:15px;animation:up .3s}
+.ex>b{font-size:16px;color:var(--grn)}.ex>b.r{color:var(--red)}.ex div{margin-top:8px}.ex div+div{color:var(--tx2)}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+.wb{margin-top:18px;background:var(--card);border-radius:26px;padding:16px;box-shadow:var(--sh)}.wb h4{margin:0 0 12px;font-size:16px}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tb button{border:0;border-radius:10px;padding:7px 13px;background:rgba(120,120,128,.16);color:var(--tx);font-size:13px;font-weight:600;cursor:pointer}.tb button.on{background:var(--blue);color:#fff}
+.tb i{width:22px;height:22px;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px var(--ln)}.tb i.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--blue)}
+canvas{display:block;width:100%;height:420px;background:#fff;border-radius:16px;border:1px solid var(--ln);touch-action:none;cursor:crosshair}
+.nav2{display:flex;gap:10px;justify-content:space-between;margin-top:22px}.nav2 .btn{min-width:110px}
+.res{text-align:center;padding:30px 0}.res h2{font-size:34px;margin:8px 0}.res p{color:var(--tx2)}.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nv"><a class="br" href="#">ChemQ</a><button id="back" hidden>رجوع ›</button></div></header>
+<main id="app"></main>
+<script>
+// المواد: [اسم المجلد في GitHub, العربي, الإنجليزي, أيقونة, لون]
+const SUBJ=[['Principles','مبادئ الهندسة الكيمياوية','Chemical Engineering Principles','⚗️',210],['FluidFlow','جريان الموائع','Fluid Flow','💧',190],['Thermodynamics','الثرموداينمك','Thermodynamics','🔥',15],['HeatTransfer','انتقال الحرارة','Heat Transfer','🌡️',35],['MassTransfer','انتقال الكتلة','Mass Transfer','🧪',150],['Reactors','المفاعلات','Chemical Reactors','⚙️',270],['General','أسئلة عامة','General Questions','📚',330],['English','اللغة الإنجليزية','English Language','🔤',240]];
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),app=$('#app'),
+LS={get(){try{return JSON.parse(localStorage.getItem('chemq')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('chemq',JSON.stringify(v))}catch(e){}}},
+ans=q=>typeof q.answer=='number'?q.answer:'ABCDEF'.indexOf(String(q.answer).trim().toUpperCase()),
+fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),
+sc=o=>{let a=Object.values(o||{}),t=a.reduce((x,y)=>x+y.total,0);return t?Math.round(a.reduce((x,y)=>x+y.score,0)/t*100):null},
+ic=s=>`<i class="ic" style="--h:${s[4]}">${s[3]}</i>`,act=b=>[...b.parentNode.children].forEach(c=>c.classList.toggle('on',c==b)),
+P={t:'pen',c:'#1d1d1f',s:3};
+let tree,cache={},Q=null,timer=null,rt=0;
+
+// اكتشاف الملفات تلقائياً من GitHub (طلب واحد)، أو manifest.json عند التجربة محلياً
+async function getTree(){
+ if(tree)return tree;let t={},m=location.hostname.match(/^(.+)\.github\.io$/);
+ try{if(!m)throw 0;let p=location.pathname.split('/')[1]||'',r=p&&p!='index.html'?p:location.hostname,
+  j=await(await fetch(`https://api.github.com/repos/${m[1]}/${r}/git/trees/HEAD?recursive=1`)).json();
+  j.tree.forEach(f=>{let a=f.path.split('/');if(a.length==2&&/\.json$/i.test(a[1]))(t[a[0]]=t[a[0]]||[]).push(a[1])})
+ }catch(e){try{t=await(await fetch('manifest.json')).json()}catch(e2){}}
+ return tree=t}
+
+async function topics(f){
+ if(cache[f])return cache[f];let files=(await getTree())[f]||[];
+ let r=await Promise.all(files.map(async n=>{try{let d=await(await fetch(f+'/'+encodeURIComponent(n))).json(),id=n.replace(/\.json$/i,'');
+  if(!Array.isArray(d.questions)||!d.questions.length)throw 0;return{file:n,id,en:d.topic_en||id,ar:d.topic_ar||'',qs:d.questions}}catch(e){console.warn('ملف غير صالح:',f+'/'+n);return null}}));
+ return cache[f]=r.filter(Boolean).sort((a,b)=>a.file.localeCompare(b.file,undefined,{numeric:true}))}
+
+function route(){
+ clearInterval(timer);Q=null;rt++;scrollTo(0,0);
+ let h=decodeURIComponent(location.hash.slice(1)),i=h.indexOf('='),k=h.slice(0,i),v=h.slice(i+1);$('#back').hidden=!h;
+ if(k=='s'||k=='r')subjectView(v,k);else if(k=='q'){let[f,id]=v.split('/');quizSetup(f,id)}else home()}
+addEventListener('hashchange',route);onresize=()=>Q&&$('#cv')&&initCV();
+$('#back').onclick=()=>{let h=location.hash;location.hash=h.startsWith('#q=')?'s='+h.slice(3).split('/')[0]:''};
+
+function home(){let R=LS.get();
+ app.innerHTML=`<section class="hero"><h1>اختبارات الهندسة الكيمياوية</h1><p>Chemical Engineering MCQ</p></section><div class="grid">${SUBJ.map(s=>{let v=sc(R[s[0]]);return`<a class="card" href="#s=${s[0]}">${ic(s)}<h3>${s[1]}</h3><small dir="ltr">${s[2]}</small>${v!=null?`<em class="bd">${v}/100</em>`:''}</a>`}).join('')}</div>`}
+
+async function subjectView(f,k){
+ let s=SUBJ.find(x=>x[0]==f),tok=rt;if(!s)return home();
+ app.innerHTML='<div class="load">جارٍ تحميل المواضيع…</div>';
+ let T=await topics(f),R=LS.get()[f]||{};if(tok!=rt)return;let v=sc(R),link=t=>`#q=${f}/${encodeURIComponent(t.id)}`,body;
+ if(k=='s')body=T.length?`<div class="grid">${T.map(t=>{let r=R[t.file];return`<a class="card" href="${link(t)}"><h3>${E(t.ar||t.en)}</h3><small dir="ltr">${E(t.en)}</small><p>${t.qs.length} سؤال</p>${r?`<em class="bd">${r.score}/${r.total}</em>`:''}</a>`}).join('')}</div>`:`<div class="empty">لا توجد مواضيع بعد.<br>ارفع ملفات JSON داخل المجلد <b dir="ltr">${f}</b> في GitHub.</div>`;
+ else{let d=T.filter(t=>R[t.file]);body=`<div class="big"><div class="num">${v??'—'}<small>/100</small></div><p>درجة المادة · ${d.length} من ${T.length} مواضيع محفوظة</p></div>`+(d.map(t=>{let r=R[t.file];return`<div class="row"><div><b>${E(t.ar||t.en)}</b><small dir="ltr">${E(t.en)}</small></div><div class="pts">${r.score}/${r.total}</div><a class="btn s g" href="${link(t)}">إعادة الاختبار</a></div>`}).join('')||'<div class="empty">لم تحفظ أي نتيجة بعد.</div>')}
+ app.innerHTML=`<div class="sh">${ic(s)}<div><h2>${s[1]}</h2><small dir="ltr">${s[2]}</small></div></div><div class="seg"><a class="${k=='s'?'on':''}" href="#s=${f}">المواضيع</a><a class="${k=='r'?'on':''}" href="#r=${f}">النتائج</a></div>${body}`}
+
+async function quizSetup(f,id){
+ let tok=rt,timed=0;app.innerHTML='<div class="load">جارٍ التحميل…</div>';
+ let t=(await topics(f)).find(x=>x.id==id);if(tok!=rt)return;if(!t){location.hash='s='+f;return}
+ app.innerHTML=`<div class="setup"><h2>${E(t.ar||t.en)}</h2><small dir="ltr">${E(t.en)}</small><p>${t.qs.length} سؤال · نقطة لكل سؤال</p><div class="seg"><a id="m0" class="on">بدون وقت</a><a id="m1">تفعيل الوقت</a></div><p id="tm" hidden>المدة بالدقائق <input id="mins" type="number" min="1" max="300" value="${Math.ceil(t.qs.length*1.5)}"></p><p><button class="btn" id="go">ابدأ الاختبار</button></p></div>`;
+ let sw=n=>{timed=n;$('#m0').classList.toggle('on',!n);$('#m1').classList.toggle('on',!!n);$('#tm').hidden=!n};
+ $('#m0').onclick=()=>sw(0);$('#m1').onclick=()=>sw(1);$('#go').onclick=()=>start(f,t,timed?Math.max(1,+$('#mins').value||1)*60:0)}
+
+function start(f,t,secs){clearInterval(timer);Q={f,t,secs,i:0,a:t.qs.map(()=>null),done:0,saved:0,draw:{}};
+ if(secs){Q.end=Date.now()+secs*1e3;timer=setInterval(tick,250)}renderQ()}
+function tick(){let l=Math.max(0,Math.ceil((Q.end-Date.now())/1e3)),c=$('#clk');
+ if(c){c.textContent=fmt(l);c.style.color=`hsl(${Math.round(142*l/Q.secs)} 72% 40%)`}if(l<=0)finish(1)}
+const score=()=>Q.a.filter((x,j)=>x==ans(Q.t.qs[j])).length;
+
+function renderQ(){
+ let{t,i,a,done}=Q,q=t.qs[i],n=t.qs.length,A=a[i],c=ans(q),show=A!=null||done;
+ app.innerHTML=`<div class="prog"><b style="width:${(i+1)/n*100}%"></b></div><div class="qm"><span>السؤال ${i+1} / ${n}</span>${Q.secs&&!done?'<span id="clk" class="clk"></span>':''}<span>النقاط ${score()}</span></div>
+ <div class="qc"><div class="qe" dir="ltr">${i+1}. ${E(q.question_en)}</div><div class="qa">${E(q.question_ar)}</div>
+ <div class="opts">${q.options.map((o,k)=>`<button class="opt ${show?k==c?'ok':k==A?'no':'':''}" data-k="${k}" dir="ltr" ${show?'disabled':''}><span>${'ABCDEF'[k]}</span>${E(o)}</button>`).join('')}</div>
+ ${show?`<div class="ex"><b class="${A!=null&&A!=c?'r':''}">${A==null?'الإجابة الصحيحة':A==c?'إجابة صحيحة ✓':'إجابة خاطئة ✗'}</b><div dir="ltr">${E(q.explanation_en)}</div><div>${E(q.explanation_ar)}</div></div>`:''}</div>
+ ${q.needs_drawing?`<div class="wb"><h4>مساحة الحل</h4><div class="tb"><div>${[['pen','قلم'],['mk','ماركر'],['er','ممحاة']].map(x=>`<button data-tool="${x[0]}" class="${P.t==x[0]?'on':''}">${x[1]}</button>`).join(' ')}</div><div style="display:flex;gap:8px">${['#1d1d1f','#0071e3','#d93025','#1f9d55','#f5a623'].map(x=>`<i data-c="${x}" style="background:${x}" class="${P.c==x?'on':''}"></i>`).join('')}</div><input id="sz" type="range" min="1" max="30" value="${P.s}"><button data-u>تراجع</button><button data-x>مسح الكل</button></div><canvas id="cv"></canvas></div>`:''}
+ <div class="nav2"><button class="btn g" data-n="-1" ${i?'':'hidden'}>→ السابق</button><button class="btn ${i==n-1?'':'g'}" data-fin>${done?'عرض النتيجة':'إنهاء الاختبار'}</button><button class="btn g" data-n="1" ${i==n-1?'hidden':''}>التالي ←</button></div>`;
+ if(Q.secs&&!done)tick();initCV()}
+
+function initCV(){
+ let cv=$('#cv');Q.uf=Q.cf=null;if(!cv)return;
+ let st=Q.draw[Q.i]=Q.draw[Q.i]||[],d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight,x=cv.getContext('2d'),cur=null;
+ cv.width=w*d;cv.height=h*d;x.scale(d,d);
+ let paint=()=>{x.clearRect(0,0,w,h);st.forEach(s=>{x.beginPath();x.lineCap=x.lineJoin='round';x.globalAlpha=s.t=='mk'?.35:1;x.strokeStyle=s.t=='er'?'#fff':s.c;x.lineWidth=s.t=='pen'?s.s:s.s*4;
+  s.p.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(s.p.length==1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke()})},
+ pt=e=>{let r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur={t:P.t,c:P.c,s:P.s,p:[pt(e)]};st.push(cur);paint()};
+ cv.onpointermove=e=>{if(cur){cur.p.push(pt(e));paint()}};cv.onpointerup=cv.onpointercancel=()=>cur=null;
+ Q.uf=()=>{st.pop();paint()};Q.cf=()=>{st.length=0;paint()};paint()}
+
+app.onclick=e=>{let b=e.target.closest('button,i');if(!b||!Q)return;let d=b.dataset;
+ if(d.k!=null){if(!Q.done&&Q.a[Q.i]==null){Q.a[Q.i]=+d.k;renderQ()}}
+ else if(d.n){Q.i+=+d.n;renderQ();scrollTo(0,0)}
+ else if(d.fin!=null)Q.done?resultView():finish();
+ else if(d.tool){P.t=d.tool;act(b)}else if(d.c){P.c=d.c;act(b)}
+ else if(d.u!=null)Q.uf&&Q.uf();else if(d.x!=null)Q.cf&&Q.cf()};
+app.oninput=e=>{if(e.target.id=='sz')P.s=+e.target.value};
+
+function finish(auto){
+ if(!auto&&Q.a.includes(null)&&!confirm('لم تجب عن كل الأسئلة. هل تريد إنهاء الاختبار؟'))return;
+ clearInterval(timer);Q.done=1;resultView()}
+
+function resultView(){
+ let n=Q.t.qs.length,s=score(),p=Math.round(s/n*100),col=p>=50?'var(--grn)':'var(--red)',C=2*Math.PI*54;
+ app.innerHTML=`<div class="res"><svg viewBox="0 0 120 120" width="190"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--ln)" stroke-width="10"/><circle cx="60" cy="60" r="54" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" font-size="26" font-weight="700" fill="var(--tx)" font-family="Inter,sans-serif">${p}%</text></svg>
+ <h2>${s} من ${n}</h2><p>${p>=85?'أداء ممتاز':p>=50?'أداء جيد، واصل التدريب':'راجع الإجابات وأعد المحاولة'}</p>
+ <div class="acts"><button class="btn" id="sv" ${Q.saved?'disabled':''}>${Q.saved?'تم الحفظ ✓':'حفظ الاختبار'}</button><button class="btn g" id="rv">مراجعة الإجابات</button><button class="btn g" id="rt">إعادة الاختبار</button></div></div>`;
+ $('#sv').onclick=()=>{let d=LS.get();(d[Q.f]=d[Q.f]||{})[Q.t.file]={score:s,total:n,date:Date.now()};LS.set(d);Q.saved=1;resultView()};
+ $('#rv').onclick=()=>{Q.i=0;renderQ()};$('#rt').onclick=()=>start(Q.f,Q.t,Q.secs)}
+
+route();
+</script>
+</body>
+</html>
